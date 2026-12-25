@@ -6,6 +6,12 @@
 
 这是一个用于 OpenCode 等 AI 编程/对话代理的 Skill，依据《赛博朋克 2020·极限金属》中的辅助动力战斗单兵装甲（ACPA）设计规则构建。给出任务需求、限制指标和预算后，它会按规则评估可行性、核算数值，并输出一份完整的单型号技术报告。
 
+### 先看现成型号，还是继续设计？
+
+如果你想做一套灾害救援装甲，Skill 会先提到《Chromebook 3》里的“生命线”。它的标价是 99,000 eb，比下方示例的预算高 44,000 eb。你可以先看它的配置和局限，也可以回复“继续原创”。查看后还能指定以它为基础改装。
+
+[相似型号查询](MATCH.md) 收录了《极限金属》的六款整机和《Chromebook 3》的两条摘要。没有合适原型时直接进入设计。想跳过提问，在需求里写“直接设计，跳过相似提示”。
+
 ### 工作流程
 
 1. 收集并整理设计需求，包括用途、年代/制造商、地形与通行限制、驾驶员参数、装甲等级、限重、速度、续航、预算、产量与外观偏好。
@@ -60,6 +66,12 @@ python -B scripts/test_check.py -v
 ## English
 
 This is a skill for OpenCode and compatible AI agents based on the Assisted Combat Personnel Armor (ACPA) design rules from *Cyberpunk 2020: Maximum Metal*. Given a mission brief, constraints, and a budget, it checks rule legality, runs the math, and produces a full technical report for a single suit model.
+
+### Check existing suits first
+
+Ask for a disaster rescue suit and the skill will flag the Lifeline in *Chromebook 3*. At 99,000 eb it exceeds the example budget below by 44,000 eb. You can inspect its specs, adapt it, or continue with an original design. Viewing a match leaves the design on hold.
+
+The [comparison guide](MATCH.md) covers six suits from *Maximum Metal* and two summaries from *Chromebook 3*. The skill proceeds if it finds no close match. Say “skip the comparison and design it” to bypass the prompt.
 
 ### Workflow
 

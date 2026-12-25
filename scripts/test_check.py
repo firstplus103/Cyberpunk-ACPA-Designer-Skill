@@ -35,7 +35,20 @@ class AuditTest(unittest.TestCase):
     def test_links(self):
         for doc in ROOT.glob('*.md'):
             for path in re.findall(r'\]\(([^)]+)\)', doc.read_text(encoding='utf8')):
-                self.assertTrue((ROOT/path).is_file(), path)
+                target, _, anchor = path.partition('#')
+                linked = ROOT/target if target else doc
+                self.assertTrue(linked.is_file(), path)
+                if anchor:
+                    titles = re.findall(r'^#+ (.+)$', linked.read_text(encoding='utf8'), re.M)
+                    self.assertIn(anchor, [t.lower().replace(' ', '-') for t in titles])
+
+    def test_catalog(self):
+        guide = (ROOT/'MATCH.md').read_text(encoding='utf8')
+        catalog = (ROOT/'references'/'动力装甲目录.txt').read_text(encoding='utf8')
+        names = re.findall(r'动力甲名称 \| (.*?) \|', catalog)
+        self.assertEqual(len(names), 6)
+        for name in names + ['生命线', '兵卫']:
+            self.assertIn('「'+name+'」', guide)
 
 
 if __name__ == '__main__':
